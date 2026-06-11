@@ -1,0 +1,489 @@
+﻿
+
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Basic page needs
+    ============================================ -->
+    <title>ММТ2017 | MUST</title>
+    <meta charset="utf-8">
+    <meta name="author" content="">
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+
+    <!-- Mobile specific metas
+    ============================================ -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <!-- Favicon
+    ============================================ -->
+    <link rel="shortcut icon" type="image/x-icon" href="/static/images/logo-03.png">
+
+    <!-- Google web fonts
+    ============================================ -->
+    <link href='http://fonts.googleapis.com/css?family=Roboto:400,400italic,300,300italic,700,700italic,900,900italic' rel='stylesheet' type='text/css'>
+
+    <!-- Libs CSS
+    ============================================ -->
+    <link rel="stylesheet" href="/static/css/animate.css">
+    <link rel="stylesheet" href="/static/css/fontello.css">
+    <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+
+    <!-- Theme CSS
+    ============================================ -->
+    <link rel="stylesheet" href="/static/js/rs-plugin/css/settings.css">
+    <link rel="stylesheet" href="/static/js/owlcarousel/owl.carousel.css">
+    <link rel="stylesheet" href="/static/js/arcticmodal/jquery.arcticmodal.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link type="text/css" rel="stylesheet" href="/static/clock/flipclock.css" />
+    <!-- JS Libs
+    ============================================ -->
+    <script src="/static/js/modernizr.js"></script>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+    
+    <script type="text/javascript" src="/static/js/components_modals.js"></script>
+    <!-- Old IE stylesheet
+    ============================================ -->
+    <!--[if lte IE 9]>
+        <link rel="stylesheet" type="text/css" href="/static/css/oldie.css">
+    <![endif]-->
+</head>
+<body class="front_page promo_popup">
+
+<div class="wide_layout">
+    <header id="header" class="type_6">
+        <div class="top_part">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="col-md-4">
+                            <div class="clock-builder-output" style="font-style: oblique;margin: auto;color: #e3e3e3;"></div>
+                        </div>
+                        <div class="col-md-8 pull-left">
+                            <div class="pull-right" id="logout_form">
+                                
+                                    <p style="color: #e3e3e3;">Сайн байна уу? Гансүх Цэнд-Аюуш <b>|</b> <a href="/logout/" style="color: #e3e3e3;">Гарах</a></p>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <div class="bottom_part">
+            <div class="container">
+                <div class="row">
+                    <div class="main_header_row">
+                        <div class="col-md-12">
+                            <div class="col-md-4">
+                                <a href="/" class="logo">
+                                    <img src="/static/images/logo-03.png" alt="">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="main_navigation_wrap">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="sticky_inner type_2">
+                            <div class="nav_item">
+                                <nav id="cssmenu" class="main_navigation">
+                                    <ul>
+                                        <li class="current"><a href="/">Нүүр</a></li>
+                                        <li><a href="/general/welcome/">Мэндчилгээ</a></li>
+                                        <li><a href="/general/steering/">Зохион байгуулагч</a></li>
+                                        <li><a href="/keynode/keynode/">Уригдсан илтгэгчид</a></li>
+                                        <li><a href="/submissionpaper/">Өгүүлэл илгээх</a></li>
+                                        <li><a href="/programme/agenda/">Хөтөлбөр</a></li>
+                                        <li><a href="/programme/time/">Хугацаа</a></li>
+                                        <li><a href="/contact/">Холбоо барих</a></li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="page_wrapper">
+        <div class="container">
+            
+            <div class="row">
+                <aside class="col-md-3 col-sm-4 has_mega_menu">
+                    <!-- - - - - - - - - - - - - - Categories - - - - - - - - - - - - - - - - -->
+                    <section class="section_offset animated transparent" data-animation="fadeInDown">
+                        
+                            <h3>Ерөнхий мэдээлэл</h3>
+                            
+                                <ul class="theme_menu cats">
+                                    <li class="has_megamenu"><a href="/general/welcome/">Мэндчилгээ</a></li>
+                                </ul>
+                            
+                                <ul class="theme_menu cats">
+                                    <li class="has_megamenu"><a href="/general/steering/">Зохион байгуулагч</a></li>
+                                </ul>
+                            
+                                <ul class="theme_menu cats">
+                                    <li class="has_megamenu"><a href="/general/keynode/">Уригдсан илтгэгчид</a></li>
+                                </ul>
+                            
+                        
+                            <h3>Хөтөлбөр</h3>
+                            
+                                <ul class="theme_menu cats">
+                                    <li class="has_megamenu"><a href="/programme/agenda/">Хуваарь</a></li>
+                                </ul>
+                            
+                                <ul class="theme_menu cats">
+                                    <li class="has_megamenu"><a href="/programme/topic/">Хурлын сэдэв</a></li>
+                                </ul>
+                            
+                                <ul class="theme_menu cats">
+                                    <li class="has_megamenu"><a href="/programme/time/">Хугацаа</a></li>
+                                </ul>
+                            
+                        
+                            <h3>Бүртгэл</h3>
+                            
+                                <ul class="theme_menu cats">
+                                    <li class="has_megamenu"><a href="/registration/registration/">Бүртгэл</a></li>
+                                </ul>
+                            
+                        
+                            <h3>Өгүүллийн урилга</h3>
+                            
+                                <ul class="theme_menu cats">
+                                    <li class="has_megamenu"><a href="/callpaper/paper/">Өгүүлэл</a></li>
+                                </ul>
+                            
+                                <ul class="theme_menu cats">
+                                    <li class="has_megamenu"><a href="/callpaper/poster/">Үзүүлэн илтгэл</a></li>
+                                </ul>
+                            
+                        
+                    </section>
+                </aside>
+
+                
+
+                
+                
+                
+                
+    <h3 style="margin-top: 10px;">Өгүүлэл илгээх</h3>
+    <main class="col-md-9 col-sm-8" style="background-color: #ffffff;padding:10px;" >
+        <div class="col-sm-12" id="add_btn" style="padding-top:10px;">
+            <button onclick="show();" class="button_blue sml_btn pull-right" style="display: block;">Нэмэх</button>
+        </div>
+
+        <div class="theme_box" id="paper_form" style="display: none;">
+            <div class="row">
+                <div class="col-sm-8 col-sm-offset-2">
+                    <form action="/submissionpaper/" method="post" enctype="multipart/form-data">
+                        <input type='hidden' name='csrfmiddlewaretoken' value='kill9GrfX4qMI7HNmJRaIdwk4GuAJNr7' />
+                        <ul>
+                            <li class="row">
+                                <div class="col-xs-12">
+                                    <label for="select_1" class="required">Салбар хуралдаан</label>
+                                    <div class="form_el">
+                                        <select name="topic" id="select_1" required="required">
+                                            
+                                                <option value="1">Мэдээлэл, холбооны технологи боловсролд</option>
+                                            
+                                                <option value="2">Их өгөгдөл, өгөгдлийн боловсруулалт</option>
+                                            
+                                                <option value="3">Дүрс боловсруулалт, дүрслэл</option>
+                                            
+                                                <option value="4">Дохио боловсруулалт</option>
+                                            
+                                                <option value="5">Автоматжуулалт</option>
+                                            
+                                                <option value="6">Мэдээлэл технологийн хэрэглээ</option>
+                                            
+                                        </select>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="row">
+                                <div class="col-xs-12">
+                                    <label for="select_1" class="required">Төрөл</label>
+                                    <div class="form_el">
+                                        <select name="type" id="select_1" required="required">
+                                            
+                                                <option value="1">Хураангуй</option>
+                                            
+                                                <option value="2">Бүрэн хэмжээний өгүүлэл</option>
+                                            
+                                        </select>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="row">
+                                <div class="col-xs-12">
+                                    <label for="input_1" class="required">Сэдэв</label>
+                                    <div class="form_el">
+                                        <input type="text" name="title" id="input_1" required="required">
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="row">
+                                <div class="col-xs-12">
+                                    <label for="input_1" class="required">Файл</label>
+                                    <div class="form_el">
+                                        <input type="file" name="file" id="input_1" required="required" accept=".pdf, .doc, .docx">
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="row">
+                                <div class="col-xs-12 pull-left">
+                                    <label for="textarea_1"></label>
+                                    <div class="form_el">
+                                        <button type="submit" class="button_blue middle_btn pull-left">Илгээх</button>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-12" style="padding: 20px;">
+            <div class="table_wrap">
+                <table class="table_type_1">
+                    <thead>
+                    <tr>
+                        <th style="width: 8%">№</th>
+                        <th>Салбар хуралдааны нэр</th>
+                        <th>Сэдэв</th>
+                        <th style="width: 10%">Файл</th>
+                        <th style="width: 20%">Төрөл</th>
+                        <th style="width: 18%">Үйлдэл</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    
+                        
+                            <tr>
+
+                                <td data-title="Heading 1">1</td>
+                                <td data-title="Heading 2">Мэдээлэл, холбооны технологи боловсролд</td>
+                                <td data-title="Heading 3">Робот Техникийн Албан Бус Сургалтын Хэрэгжүүлэлт</td>
+                                <td data-title="Heading 3"><a href="paper_pdf/uplaod_file._1bcuEFy.docx" download><b>Татах</b></a></td>
+                                <td data-title="Heading 3">Хураангуй</td>
+                                <td data-title="Heading 3">
+                                    <a href="#" class="button_dark_grey icon_btn edit_product"><i class="icon-pencil"></i></a>
+                                    <a id='8' onclick="if(confirm('Та энэ бичлэгийг устгахдаа итгэлтэй байна уу?')){window.location='/paper/delete/8/'} return false;" class="button_dark_grey icon_btn remove_product"><i class="icon-cancel-2"></i></a>
+                                </td>
+                            </tr>
+                        
+                            <tr>
+
+                                <td data-title="Heading 1">2</td>
+                                <td data-title="Heading 2">Мэдээлэл, холбооны технологи боловсролд</td>
+                                <td data-title="Heading 3">Робот Техникийн Албан Бус Сургалтын Хэрэгжүүлэлт</td>
+                                <td data-title="Heading 3"><a href="paper_pdf/uplaod_file..pdf" download><b>Татах</b></a></td>
+                                <td data-title="Heading 3">Хураангуй</td>
+                                <td data-title="Heading 3">
+                                    <a href="#" class="button_dark_grey icon_btn edit_product"><i class="icon-pencil"></i></a>
+                                    <a id='9' onclick="if(confirm('Та энэ бичлэгийг устгахдаа итгэлтэй байна уу?')){window.location='/paper/delete/9/'} return false;" class="button_dark_grey icon_btn remove_product"><i class="icon-cancel-2"></i></a>
+                                </td>
+                            </tr>
+                        
+                    
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    <script>
+        function show() {
+            document.getElementById('paper_form').style.display = 'block';
+            document.getElementById('add_btn').style.display = 'none';
+        }
+    </script>
+
+                
+                
+            </div>
+        </div>
+    </div>
+
+
+    <footer id="footer">
+        <div class="footer_section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-3 col-sm-6">
+                        <section class="widget">
+                            <h4>Холбоо барих</h4>
+                            <ul class="c_info_list">
+                                <li class="c_info_location">Шинжлэх Ухаан Технологийн Их Сургууль, Төв номын сан</li>
+                                <li class="c_info_phone">976-70151333</li>
+                                <li class="c_info_mail"><a href="mailto:#">mmt2017@must.edu.mn</a></li>
+                            </ul>
+                        </section>
+                    </div>
+
+                    <div class="col-md-2 col-sm-6">
+                        <section class="widget">
+                            <h4>Туслах цэс</h4>
+                            <ul class="list_of_links">
+                                <li><a href="/register/">Бүртгэл</a></li>
+                                <li><a href="/submissionpaper/">Өгүүлэл илгээх</a></li>
+                                <li><a href="/programme/agenda/">Хөтөлбөр</a></li>
+                                <li><a href="/static/upload/callpaper/2017/3/2017-03-20_155807.361318.jpg" download target="_blank">Өгүүллийн урилга</a></li>
+                            </ul>
+                        </section>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6">
+                        <div id="fb-root"></div>
+                        <script>(function(d, s, id) {
+                            var js, fjs = d.getElementsByTagName(s)[0];
+                            if (d.getElementById(id)) return;
+                            js = d.createElement(s); js.id = id;
+                            js.src = "//connect.facebook.net/mn_MN/sdk.js#xfbml=1&version=v2.8&appId=260559384357266";
+                            fjs.parentNode.insertBefore(js, fjs);
+                        }(document, 'script', 'facebook-jssdk'));</script>
+
+                        <div class="fb-page" data-href="https://www.facebook.com/mmt.edu.mn/" data-tabs="timeline" data-height="200" data-small-header="false" data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="true"><blockquote cite="https://www.facebook.com/mmt.edu.mn/" class="fb-xfbml-parse-ignore"><a href="https://www.facebook.com/mmt.edu.mn/">MMT - Монголын Мэдээлэл Технологи</a></blockquote></div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-6">
+                        <h4>Е-мэйлээр мэдээлэл авах</h4>
+                        <section class="section_offset animated transparent" data-animation="fadeInDown">
+                            <div class="theme_box">
+                                <p class="form_caption">Манай мэдээллийг цаг тухай бүрт нь хүлээн авмаар байвал энд е-майл хаягаа бүртгүүлээрэй.</p>
+                                <div class="newsletter clearfix">
+                                    <input type="email" id="news_email" name="email" placeholder="Е-майл">
+                                    <button class="button_blue def_icon_btn" onclick="reg_email();"></button>
+                                    <label id="succ_msg" class="info" style="display: none;"></label>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <div class="footer_section_3 align_center">
+            <div class="container">
+                <p class="copyright">&copy; 2017 <a href="http://sict.edu.mn/">Мэдээлэл, Холбооны Технологийн Сургууль</a>. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<script>
+    function getCookie(name)
+    {
+        var cookieValue = null;
+        if (document.cookie && document.cookie != '') {
+            var cookies = document.cookie.split(';');
+            for (var i = 0; i < cookies.length; i++) {
+                var cookie = jQuery.trim(cookies[i]);
+                // Does this cookie string begin with the name we want?
+
+                if (cookie.substring(0, name.length + 1) == (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    function reg_email() {
+        $.ajax({
+            type: 'POST',
+            url: '/email/',
+            beforeSend: function(xhr, settings) {
+                if (!(/^http:.*/.test(settings.url) || /^https:.*/.test(settings.url))) {
+                    // Only send the token to relative URLs i.e. locally.
+                    xhr.setRequestHeader("X-CSRFToken", getCookie('csrftoken'));
+                }
+            },
+            data: {
+                email: document.getElementById('news_email').value,
+            },
+            success: function (response) {
+                document.getElementById('succ_msg').style.display = 'block';
+                document.getElementById('succ_msg').textContent = response;
+            }
+        });
+    }
+</script>
+<!-- Include Libs & Plugins
+============================================ -->
+
+<script src="/static/js/queryloader2.min.js"></script>
+<script src="/static/js/rs-plugin/js/jquery.themepunch.tools.min.js"></script>
+<script src="/static/js/rs-plugin/js/jquery.themepunch.revolution.min.js"></script>
+<script src="/static/js/jquery.appear.js"></script>
+<script src="/static/js/owlcarousel/owl.carousel.min.js"></script>
+<script src="/static/js/colorpicker/colorpicker.js"></script>
+<script src="/static/js/retina.min.js"></script>
+
+<!-- Theme files
+============================================ -->
+<script src="/static/js/theme.plugins.js"></script>
+<script src="/static/js/theme.core.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="text/javascript" src="/static/clock/jquery.countdown.min.js"></script>
+<script type="text/javascript">
+    $(function(){
+        var d = new Date();
+        d.setTime(1493771400*1000); // from: 05/03/2017 08:30 am +0800
+        $('.clock-builder-output').countdown(d, function(event) {
+            $(this).html(event.strftime('Хурал эхэлхэд: %D өдөр %H цаг %M минут %S секунт'));
+        });
+    });
+</script>
+
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-96189171-1', 'auto');
+  ga('send', 'pageview');
+
+</script>
+
+</body>
+</html>

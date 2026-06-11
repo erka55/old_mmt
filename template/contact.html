@@ -1,0 +1,139 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{#{% block breadcrumbs %}#}
+{#    <ul class="breadcrumbs">#}
+	{#        <li><a href="/">Нүүр</a></li>#}
+	{#        <li>Холбоо барих</li>#}
+	{#    </ul>#}
+{#{% endblock %}#}
+
+{% block contact %}
+<main class="col-md-9 col-sm-8" style="margin-top: 10px;">
+	<section class="section_offset">
+		<h3>Холбоо барих мэдээлэл</h3>
+		<div class="theme_box">
+			<div class="row">
+				<div class="col-sm-5">
+					<div id="map" class="proportional_frame">
+						<!--<iframe src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBad-uqtc3-TGk96eZlkPmVnTqwsg0oYNg&location=46.414382,10.013988" style="border:0" allowfullscreen></iframe>-->
+						<!--<iframe src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBad-uqtc3-TGk96eZlkPmVnTqwsg0oYNg&q=Mongolian+University+of+Science+and+Technology,+Ulaanbaatar" style="border:0"></iframe>-->
+					</div>
+				</div>
+
+				<div class="col-sm-7">
+					<p class="form_caption"></p>
+					<ul class="c_info_list">
+						<li><a>Байршил:</a> {{ about.address }}</li>
+						<li><a>Утас:</a> {{ about.phone }}</li>
+						<li><a>Факс:</a> {{ about.fax }}</li>
+						<li><a href="mailto:#">Э-Мэйл: {{ about.email }}</a></li>
+						<li><a>Веб:</a> http://mmt.edu.mn</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="section_offset">
+		<h3>Зурвас илгээх</h3>
+		<div class="theme_box">
+			<label id="succ_msg" class="info" style="display: none;"></label>
+			<p class="form_caption">Хуралтай холбоотой асуух зүйл байвал та зурвас бичнэ үү.</p>
+			<form novalidate enctype="multipart/form-data" class="contactform type_2" id="contact_form">
+				<ul>
+					<li class="row">
+						<div class="col-sm-6">
+							<label for="cf_name" class="required">Нэр</label>
+							<input type="text" required name="cf_name" id="cf_name" title="Name">
+						</div>
+						<div class="col-sm-6">
+							<label for="cf_email" class="required">Э-Мэйл</label>
+							<input type="email" required name="cf_email" id="cf_email" title="Email">
+						</div>
+					</li>
+
+					<li class="row">
+						<div class="col-xs-12">
+							<label for="cf_message" class="required">Зурвас</label>
+							<textarea id="cf_message" required name="cf_message" title="Message" rows="6"></textarea>
+						</div>
+					</li>
+				</ul>
+			</form>
+		</div>
+		<footer class="bottom_box on_the_sides">
+			<div class="left_side">
+				<button class="button_dark_grey middle_btn" onclick="send_email();">Илгээх</button>
+			</div>
+			<div class="right_side">
+				<p class="prompt">Заавал бөглөх</p>
+			</div>
+		</footer>
+	</section>
+</main>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBad-uqtc3-TGk96eZlkPmVnTqwsg0oYNg&callback=initMap"
+		async defer></script>
+<script>
+    var map;
+    function initMap() {
+        var myLatlng = new google.maps.LatLng(-34.397, 150.644);
+        var mapOptions = {
+            zoom: 8,
+            center: myLatlng,
+            mapTypeId: 'satellite'
+        };
+        map = new google.maps.Map(document.getElementById('map'),
+            mapOptions);
+    }
+</script>
+
+<script>
+    function getCookie(name)
+    {
+        var cookieValue = null;
+        if (document.cookie && document.cookie != '') {
+            var cookies = document.cookie.split(';');
+            for (var i = 0; i < cookies.length; i++) {
+                var cookie = jQuery.trim(cookies[i]);
+                // Does this cookie string begin with the name we want?
+
+                if (cookie.substring(0, name.length + 1) == (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    function send_email() {
+        $.ajax({
+            type: 'POST',
+            url: '/sendemail/',
+            beforeSend: function(xhr, settings) {
+                if (!(/^http:.*/.test(settings.url) || /^https:.*/.test(settings.url))) {
+                    // Only send the token to relative URLs i.e. locally.
+                    xhr.setRequestHeader("X-CSRFToken", getCookie('csrftoken'));
+                }
+            },
+            data: {
+                name: document.getElementById('cf_name').value,
+                email: document.getElementById('cf_email').value,
+                text: document.getElementById('cf_message').value,
+            },
+            success: function (response) {
+                console.log(response);
+                document.getElementById('succ_msg').style.display = 'block';
+                document.getElementById('succ_msg').textContent = response;
+
+                if (response.search("амжилттай") > 0){
+                    document.getElementById('cf_name').value = "";
+                    document.getElementById('cf_email').value = "";
+                    document.getElementById('cf_message').value = "";
+                }
+            }
+        });
+    }
+</script>
+{% endblock %}
+						

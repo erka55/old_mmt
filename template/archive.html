@@ -1,0 +1,49 @@
+{% extends 'index.html' %}
+{% load static %}
+{% load app_filters %}
+
+{% block archive %}
+    <h3 style="margin-top: 10px;">Өгүүллийн архив</h3>
+    {#    {% if request.user.is_superuser == 1 %}#}
+    <main class="col-md-9 col-sm-8" style="background-color: #ffffff;padding:10px;" >
+        <div class="col-sm-12" style="padding: 20px;">
+            <b style="text-transform:uppercase;">{{ name }}</b>
+            <div class="table_wrap">
+                <table class="table_type_1">
+                    <thead>
+                    <tr style="width:100%">
+                        <th style="width: 4%; text-align:center;">№</th>
+                        <th style="width: 55%">Сэдэв</th>
+                        <th style="width: 35%">Зохиогч</th>
+                        <th style="width: 6%">Файл</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+
+                    {% if confs %}
+                        {% for conf in confs %}
+                            <tr>
+                                <td colspan="3">
+                                    <b style="text-transform:uppercase;">{{ conf.name }}</b>
+                                </td>
+                            </tr>
+                            {% for con in conf|archive %}
+                                <tr>
+                                    <td data-title="№" style="text-align: center;">{{ forloop.counter }}</td>
+                                    <td data-title="Сэдэв">{{ con.title|safe }}</td>
+                                    <td data-title="Зохиогч">{{ con.authors|safe }}</td>
+                                    <td data-title="Файл"  style="text-align: center;"><a href="/static/upload/{{ con.paper }}"><b>Үзэх</b></a></td>
+                                </tr>
+                            {% endfor %}
+                        {% endfor %}
+                    {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    {#    {% endif %}#}
+{% endblock %}
+
+
+

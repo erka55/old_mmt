@@ -1,0 +1,122 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block upload %}
+    <h3 style="margin-top: 10px;">Өгүүлэл илгээх</h3>
+{#    {% if request.user.is_superuser == 1 %}#}
+    <main class="col-md-9 col-sm-8" style="background-color: #ffffff;padding:10px;" >
+        <div class="col-sm-12" id="add_btn" style="padding-top:10px;">
+            <button onclick="show();" class="button_blue sml_btn pull-right" style="display: block;">Нэмэх</button>
+        </div>
+
+        <div class="theme_box" id="paper_form" style="display: none;">
+            <div class="row">
+                <div class="col-sm-8 col-sm-offset-2">
+
+                    <form action="/callpaper/submissionpaper/" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <ul>
+                            <li class="row">
+                                <div class="col-xs-12">
+                                    <label for="select_1" class="required">Салбар хуралдаан</label>
+                                    <div class="form_el">
+                                        <select name="topic" id="select_1" required="required">
+                                            {% for t in topic %}
+                                                <option value="{{ t.id }}">{{ t.name }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="row">
+                                <div class="col-xs-12">
+                                    <label for="select_1" class="required">Төрөл</label>
+                                    <div class="form_el">
+                                        <select name="type" id="select_1" required="required">
+                                            {% for t in type %}
+                                                <option value="{{ t.id }}">{{ t.type }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="row">
+                                <div class="col-xs-12">
+                                    <label for="input_1" class="required">Сэдэв</label>
+                                    <div class="form_el">
+                                        <input type="text" name="title" id="input_1" required="required">
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="row">
+                                <div class="col-xs-12">
+                                    <label for="input_1" class="required">Файл</label>
+                                    <div class="form_el">
+                                        <input type="file" name="file" id="input_1" required="required" accept=".pdf, .doc, .docx">
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="row">
+                                <div class="col-xs-12 pull-left">
+                                    <label for="textarea_1"></label>
+                                    <div class="form_el">
+                                        <button type="submit" class="button_blue middle_btn pull-left">Илгээх</button>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-12" style="padding: 20px;">
+            <div class="table_wrap">
+                <table class="table_type_1">
+                    <thead>
+                    <tr style="width:100%">
+                        <th style="width: 5%">№</th>
+                        <th style="width: 30%">Салбар хуралдааны нэр</th>
+                        <th style="width: 30%">Сэдэв</th>
+                        <th style="width: 8%">Файл</th>
+                        <th style="width: 22%">Төрөл</th>
+                        <th style="width: 12%">Үйлдэл</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% if papers %}
+                        {% for paper in papers %}
+                            <tr>
+
+                                <td data-title="№" style="text-align: center;">{{ forloop.counter }}</td>
+                                <td data-title="Салбар хуралдаан">{{ paper.topic.name }}</td>
+                                <td data-title="Сэдэв">{{ paper.title }}</td>
+                                <td data-title="Файл"><a href="/static/upload/{{ paper.pdf }}"><b>Татах</b></a></td>
+                                <td data-title="Төрөл">{{ paper.type.type }}</td>
+                                <td data-title="Үйлдэл" style="text-align: center;">
+                                    <a href="/mmt/editpaper/{{ paper.id }}/" class="button_dark_grey icon_btn edit_product"><i class="icon-pencil"></i></a>
+                                    <a id='{{ paper.id }}' onclick="if(confirm('Та энэ бичлэгийг устгахдаа итгэлтэй байна уу?')){window.location='/mmt/paper/delete/{{ paper.id }}/'} return false;" class="button_dark_grey icon_btn remove_product"><i class="icon-cancel-2"></i></a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    <script>
+        function show() {
+            document.getElementById('paper_form').style.display = 'block';
+            document.getElementById('add_btn').style.display = 'none';
+        }
+    </script>
+{#    {% endif %}#}
+{% endblock %}
+
+
+

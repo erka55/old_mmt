@@ -1,0 +1,26 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block home %}
+<main class="col-md-9 col-sm-8" style="max-height: 300px;">
+    <div class="section_offset animated transparent" data-animation="fadeInDown">
+        <div class="revolution_slider">
+            <div class="rev_slider">
+                <ul>
+                    {% for slide in slides %}
+                    <li data-transition="papercut" data-slotamount="7" class="align_center">
+                           <img src="/static/upload/{{ slide.slide }}"  style="height: 70%;">
+                        {#                            <div class="caption sfb stb" data-x="center" data-y="320" data-easing="easeOutBack" data-speed="700" data-start="1150">#}
+                        {#                                <a href="/general/welcome/" class="button_blue big_btn">Дэлгэрэнгүй</a>#}
+                        {#                            </div>#}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</main>
+<main class="col-md-9 col-sm-8" style="margin-top: 20px;">
+    {{ about.more|safe }}
+</main>
+{% endblock %}

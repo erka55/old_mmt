@@ -1,0 +1,48 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block login %}
+    <h3 style="margin-top: 10px;">Нэвтрэх</h3>
+    <main class="col-md-9 col-sm-8" style="background-color: #ffffff;padding: 5px;" >
+        <div class="theme_box" id="paper_form">
+            <div class="row">
+                <div class="col-sm-8 col-sm-offset-2">
+                    <form action="/login/" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <ul>
+                            <li class="row">
+                                <div class="col-xs-12">
+                                    <label for="input_1" class="required">Э-Мэйл</label>
+                                    <div class="form_el">
+                                        <input type="text" name="email" id="input_1" required="required">
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="row">
+                                <div class="col-xs-12">
+                                    <label for="input_1" class="required">Нууц үг</label>
+                                    <div class="form_el">
+                                        <input type="password" name="password" id="input_1" required="required">
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="row">
+                                <div class="col-xs-12 pull-left">
+                                    <label for="textarea_1"></label>
+                                    <div class="form_el">
+                                        <button type="submit" class="button_blue middle_btn pull-left">Нэвтрэх</button>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}
+
+
+

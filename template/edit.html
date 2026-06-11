@@ -1,0 +1,109 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block edit %}
+    <h3 style="margin-top: 10px;">Өгүүлэл засах</h3>
+    <main class="col-md-9 col-sm-8" style="background-color: #ffffff;padding:10px;" >
+        <div class="theme_box" id="paper_form">
+            <div class="row">
+                <div class="col-sm-8 col-sm-offset-2">
+                    <form action="/editpaper/{{ paper.id }}/" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <ul>
+                            <li class="row">
+                                <div class="col-xs-12">
+                                    <label for="select_1" class="required">Салбар хуралдаан</label>
+                                    <div class="form_el">
+                                        <select name="topic" id="select_1" required="required" >
+                                            {% for t in topic %}
+                                                <option value="{{ t.id }}" {% if t.id == paper.topic_id %}selected="selected"{% endif %}>{{ t.name }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="row">
+                                <div class="col-xs-12">
+                                    <label for="select_1" class="required">Төрөл</label>
+                                    <div class="form_el">
+                                        <select name="type" id="select_1" required="required">
+                                            {% for t in type %}
+                                                <option value="{{ t.id }}" {% if t.id == paper.type_id %}selected="selected"{% endif %}>{{ t.type }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="row">
+                                <div class="col-xs-12">
+                                    <label for="input_1" class="required">Сэдэв</label>
+                                    <div class="form_el">
+                                        <input type="text" name="title" id="input_1" required="required" value="{{ paper.title }}">
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="row">
+                                <div class="col-xs-12">
+                                    <label for="input_1" class="required">Файл</label>
+                                    <div class="form_el">
+                                        <input type="file" name="file" id="input_1" required="required" accept=".pdf, .doc, .docx" value="{{ paper.pdf }}">
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="row">
+                                <div class="col-xs-12 pull-left">
+                                    <label for="textarea_1"></label>
+                                    <div class="form_el">
+                                        <button type="submit" class="button_blue middle_btn pull-left">Засах</button>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-12" style="padding: 20px;">
+            <div class="table_wrap">
+                <table class="table_type_1">
+                    <thead>
+                    <tr style="width:100%">
+                        <th style="width: 5%">№</th>
+                        <th style="width: 30%">Салбар хуралдааны нэр</th>
+                        <th style="width: 30%">Сэдэв</th>
+                        <th style="width: 8%">Файл</th>
+                        <th style="width: 22%">Төрөл</th>
+                        <th style="width: 12%">Үйлдэл</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% if papers %}
+                        {% for paper in papers %}
+                            <tr>
+
+                                <td data-title="№" style="text-align: center;">{{ forloop.counter }}</td>
+                                <td data-title="">{{ paper.topic.name }}</td>
+                                <td data-title="Сэдэв">{{ paper.title }}</td>
+                                <td data-title="Файл"><a href="{{ paper.pdf }}" download><b>Татах</b></a></td>
+                                <td data-title="Төрөл">{{ paper.type.type }}</td>
+                                <td data-title="Үйлдэл" style="text-align: center;">
+                                    <a href="/mmt/editpaper/{{ paper.id }}/" class="button_dark_grey icon_btn edit_product"><i class="icon-pencil"></i></a>
+                                    <a id='{{ paper.id }}' onclick="if(confirm('Та энэ бичлэгийг устгахдаа итгэлтэй байна уу?')){window.location='/mmt/paper/delete/{{ paper.id }}/'} return false;" class="button_dark_grey icon_btn remove_product"><i class="icon-cancel-2"></i></a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+{% endblock %}
+
+
+

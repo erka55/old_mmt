@@ -1,0 +1,152 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{#{% block breadcrumbs %}#}
+{#    <ul class="breadcrumbs">#}
+{#        <li><a href="/">Нүүр</a></li>#}
+{#        <li>Хурлын бүртгэл</li>#}
+{#    </ul>#}
+{#{% endblock %}#}
+
+{% block registration %}
+    <h3 style="margin-top: 10px;">Бүртгэл</h3>
+    <main class="col-md-9 col-sm-8" style="background-color: #ffffff;padding: 5px;" >
+        <section class="section_offset">
+            <div class="theme_box">
+                <div class="row">
+                    <div class="col-sm-8 col-sm-offset-2">
+                        <form action="/register/" method="post">
+                            {% csrf_token %}
+                            <ul>
+                                <li class="row">
+                                    <div class="col-md-12">
+                                        <label for="select_1" class="required">Үүрэг</label>
+                                        <div class="form_el">
+                                            <select name="role" id="select_1" required="required">
+                                                {% for t in type %}
+                                                    <option value="{{ t.id }}">{{ t.type }}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li class="row">
+                                    <div class="col-xs-12">
+                                        <label for="select_1" class="required">Салбар хуралдаан</label>
+                                        <div class="form_el">
+                                            <select name="topic" id="select_1" required="required">
+                                                {% for t in topic %}
+                                                    <option value="{{ t.id }}">{{ t.name }}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li class="row">
+                                    <div class="col-xs-12">
+                                        <label for="select_1" class="required">Цол</label>
+                                        <div class="form_el">
+                                            <select name="title" id="select_1" required="required">
+                                                {% for t in title %}
+                                                    <option value="{{ t.id }}">{{ t.title }}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="row">
+                                    <div class="col-xs-12">
+                                        <label for="input_1" class="required">Овог</label>
+                                        <div class="form_el">
+                                            <input type="text" name="lastName" id="input_1" required="required">
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li class="row">
+                                    <div class="col-xs-12">
+                                        <label for="input_1" class="required">Нэр</label>
+                                        <div class="form_el">
+                                            <input type="text" name="firstName" id="input_1" required="required">
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li class="row">
+                                    <div class="col-xs-12">
+                                        <label for="input_1" class="required">Э-Мэйл</label>
+                                        <div class="form_el">
+                                            <input type="email" name="email" id="input_1" required="required">
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li class="row">
+                                    <div class="col-xs-12">
+                                        <label for="input_1" class="required">Утас</label>
+                                        <div class="form_el">
+                                            <input type="text" name="phone" id="input_1" required="required">
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li class="row">
+                                    <div class="col-xs-12">
+                                        <label for="input_1" class="required">Байгууллага</label>
+                                        <div class="form_el">
+                                            <input type="text" name="organization" id="input_1" required="required">
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li class="row">
+                                    <div class="col-xs-12">
+                                        <label for="input_1" class="required">Салбар/Тэнхим</label>
+                                        <div class="form_el">
+                                            <input type="text" name="department" id="input_1" required="required">
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="row">
+                                    <div class="col-xs-12">
+                                        <label for="input_1" class="required">Нууц үг</label>
+                                        <div class="form_el">
+                                            <input type="password" name="password" id="input_1" required="required">
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="row">
+                                    <div class="col-xs-12">
+                                        <label for="input_1" class="required">Нууц үг давтах</label>
+                                        <div class="form_el">
+                                            <input type="password" name="password_conf" id="input_1" required="required">
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="row">
+                                    <div class="col-xs-12">
+                                        <label for="textarea_1" class="required">Хаяг</label>
+                                        <div class="form_el">
+                                            <textarea rows="4" name="address" id="textarea_1" required="required"></textarea>
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li class="row">
+                                    <div class="col-xs-12">
+                                        <label for="textarea_1"></label>
+                                        <div class="form_el">
+                                            <button type="submit" class="button_blue middle_btn pull-left">Бүртгүүлэх</button>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+{% endblock %}

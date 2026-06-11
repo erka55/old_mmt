@@ -1,0 +1,19 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{#{% block breadcrumbs %}#}
+{#    <ul class="breadcrumbs">#}
+{#        <li><a href="/">Нүүр</a></li>#}
+{#        <li>{{ info.submenu.name }}</li>#}
+{#    </ul>#}
+{#{% endblock %}#}
+
+{% block info %}
+    <h3 style="margin-top: 10px;">{{ info.submenu.name }}</h3>
+    <main class="col-md-9 col-sm-8" style="background-color: #ffffff;" >
+        {{ info.more|safe }}
+    </main>
+{% endblock %}
+
+
+
